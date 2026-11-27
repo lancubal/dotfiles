@@ -239,6 +239,8 @@ fileSystems."/mnt/arcade-vault" = {
   boot.kernelParams = [ 
     "video=HDMI-A-1:d" 
     "iommu=pt"
+    "amdgpu.aspm=0"
+    "amdgpu.runpm=0"
   ];
 
   # ================================================================
@@ -313,6 +315,12 @@ fileSystems."/mnt/arcade-vault" = {
   services.desktopManager.plasma6.enable = true;
   services.displayManager.sddm.enable = true; # Recomendado para Plasma
   services.displayManager.sddm.wayland.enable = true;
+
+  # Mitigación de congelamientos temporales de video en KWin Wayland + AMD Navi 21
+  environment.sessionVariables = {
+    POWERDEVIL_NO_DDCUTIL = "1";
+    KWIN_DRM_NO_DIRECT_SCANOUT = "1";
+  };
 
   # ================================================================
   # SINCRONIZACIÓN DE DATOS (Syncthing)
