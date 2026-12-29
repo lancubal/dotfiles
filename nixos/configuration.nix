@@ -2,24 +2,32 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
-
+{ config, pkgs, lib, ... }:
+let
+  lanzabooteSrc = fetchTarball {
+    url = "https://github.com/nix-community/lanzaboote/archive/v1.2.0.tar.gz";
+  };
+  lanzaboote = import lanzabooteSrc { inherit pkgs; };
+in
 {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      lanzaboote.nixosModules.lanzaboote
     ];
 
   # ================================================================
-  # BOOTLOADER (systemd-boot UEFI)
+  # BOOTLOADER (Lanzaboote / Secure Boot UEFI)
   # ================================================================
   boot.loader.grub.enable = false;
   boot.loader.efi = {
     canTouchEfiVariables = true;
     efiSysMountPoint = "/boot";
   };
-  boot.loader.systemd-boot = {
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.lanzaboote = {
     enable = true;
+    pkiBundle = "/var/lib/sbctl";
     configurationLimit = 10;
   };
 
@@ -190,6 +198,7 @@
    libreoffice-fresh
    onlyoffice-desktopeditors
    zoom-us
+   sbctl
   ];
 
   # Soporte para dispositivos inalámbricos Logitech (MX Master 3S)
