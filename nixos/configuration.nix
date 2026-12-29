@@ -11,24 +11,26 @@
     ];
 
   # ================================================================
-  # BOOTLOADER (GRUB UEFI con Submenús)
+  # BOOTLOADER (systemd-boot UEFI)
   # ================================================================
-  # 1. Desactivamos systemd-boot
-  boot.loader.systemd-boot.enable = false;
-
-  # 2. Habilitamos soporte para modificar variables EFI
-  boot.loader.efi.canTouchEfiVariables = true;
-  # Opcional: Define dónde está tu partición EFI si NixOS te tira error
-  boot.loader.efi.efiSysMountPoint = "/boot/efi"; 
-
-  # 3. Configuramos GRUB
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    device = "nodev";          # En UEFI siempre debe ser "nodev"
-    useOSProber = true;        # CRÍTICO: Para que detecte Windows automáticamente
-    configurationLimit = 10;   # Mantén un límite para que el submenú no sea eterno
+  boot.loader.grub.enable = false;
+  boot.loader.efi = {
+    canTouchEfiVariables = true;
+    efiSysMountPoint = "/boot";
   };
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 10;
+  };
+
+  # Configuración anterior de GRUB (comentada)
+  # boot.loader.grub = {
+  #   enable = true;
+  #   efiSupport = true;
+  #   device = "nodev";          # En UEFI siempre debe ser "nodev"
+  #   useOSProber = true;        # CRÍTICO: Para que detecte Windows automáticamente
+  #   configurationLimit = 10;   # Mantén un límite para que el submenú no sea eterno
+  # };
 
   boot.loader.timeout = null;
 
