@@ -29,6 +29,7 @@ in
     enable = true;
     pkiBundle = "/var/lib/sbctl";
     configurationLimit = 10;
+    settings.timeout = "menu-force";
   };
 
   # Configuración anterior de GRUB (comentada)
@@ -40,7 +41,7 @@ in
   #   configurationLimit = 10;   # Mantén un límite para que el submenú no sea eterno
   # };
 
-  boot.loader.timeout = null;
+  # boot.loader.timeout = null;
 
   # Activar el Recolector de Basura automático
   nix.gc = {
